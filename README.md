@@ -53,6 +53,7 @@ Hotfixes SHOULD be validated in `preview` before they are synchronized into `dev
 - [CI/CD](docs/08-ci-cd.md)
 - [Examples](docs/09-examples.md)
 - [FAQ](docs/10-faq.md)
+- [Codex Skill](docs/11-codex-skill.md)
 
 ## Diagrams
 
