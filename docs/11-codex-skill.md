@@ -2,6 +2,16 @@
 
 GitFlow Preview includes a reusable Codex skill at `.agents/skills/gitflow-preview/`. It teaches Codex the branch roles, approved change paths, and safety rules in this workflow.
 
+## Configure Release Tags
+
+This repository opts into release tags in `.gitflow-preview.yml`:
+
+```yaml
+release_tags: enabled
+```
+
+Copy this setting to a target project only if that project also wants release tags. Use `release_tags: disabled` to opt out. If the setting is absent, the skill asks once and records the choice in the project's `.gitflow-preview.yml` file. See [Versioning](07-versioning.md) for the tag formats and version-increment rules.
+
 ## Install in a project
 
 Copy the `gitflow-preview` skill directory into the target project's `.agents/skills/` directory. From the target project's root, after cloning this repository alongside it:
