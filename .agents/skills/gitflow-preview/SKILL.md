@@ -5,7 +5,7 @@ description: Apply the GitFlow Preview branch model when planning, reviewing, or
 
 # GitFlow Preview
 
-Use this skill when a project follows GitFlow Preview. First inspect the project's current branch names, remotes, working tree, and local contribution instructions; adapt names only when the project explicitly documents equivalents.
+Use this skill when a project follows GitFlow Preview. First inspect the project's current branch names, remotes, working tree, local contribution instructions, and `.gitflow-preview.yml`; adapt branch names only when the project explicitly documents equivalents.
 
 ## Branch roles
 
@@ -24,6 +24,24 @@ Use this skill when a project follows GitFlow Preview. First inspect the project
 - A critical incident may require releasing a hotfix to `master` before validation and integration; synchronize it into the other branches afterward.
 
 Never merge `preview` into `development` or use `preview` as the source of a production release. If accepted work exists only in `preview`, identify its original source branch and use that branch for integration. Do not guess or reconstruct missing changes silently.
+
+## Release tags
+
+Read `release_tags` from `.gitflow-preview.yml` before release work.
+
+- `release_tags: enabled`: include tags for formal or approved release milestones. Do not tag every merge or push.
+- `release_tags: disabled`: do not create release tags.
+- If the file or setting is missing or invalid, ask once whether the project wants release tags, then write the answer as `enabled` or `disabled` in `.gitflow-preview.yml`. Follow the saved setting on later tasks without asking again.
+
+When tags are enabled, choose the version increment by comparing the actual release changes with the latest stable production tag on `master`. Ignore `preview` and `rc` tags when finding the stable baseline.
+
+- `MAJOR`: an incompatible change to the branch model that requires teams to alter an existing workflow.
+- `MINOR`: a new backward-compatible capability or optional workflow. An installable GitFlow Preview skill counts as `MINOR`.
+- `PATCH`: corrections or clarifications that do not change workflow behavior.
+
+For mixed changes, use the highest applicable increment. Do not infer the version from a branch name or commit message alone. If the baseline or impact is ambiguous, ask before tagging.
+
+Use `vMAJOR.MINOR.PATCH-preview.N` for an approved preview snapshot, `vMAJOR.MINOR.PATCH-rc.N` for a release candidate on `development`, and `vMAJOR.MINOR.PATCH` for production on `master`. Tags must point to the exact approved commit for their stage. Create annotated tags and push only the named tag. Never promote a preview tag directly to production.
 
 ## Working safely
 
